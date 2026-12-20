@@ -208,6 +208,10 @@ class CupertinoLiquidGlassBottomBar extends StatefulWidget {
   /// treatment. Forwarded to [CupertinoLiquidGlass.effectIntensity].
   final double effectIntensity;
 
+  /// Edge refraction of the bar's glass (0.0–1.0, off by default).
+  /// Forwarded to [CupertinoLiquidGlass.refraction].
+  final double refraction;
+
   /// An optional floating circular glass button rendered to the right of the
   /// main bar, visually detached from it.
   ///
@@ -236,6 +240,7 @@ class CupertinoLiquidGlassBottomBar extends StatefulWidget {
     this.springDescription,
     this.enableHaptics = true,
     this.effectIntensity = 1.0,
+    this.refraction = 0.0,
     this.detachedButton,
   }) : assert(
          height >= _kMinHitTarget,
@@ -736,6 +741,7 @@ class _CupertinoLiquidGlassBottomBarState
       theme: widget.theme,
       enabled: widget.enableGlass,
       effectIntensity: widget.effectIntensity,
+      refraction: widget.refraction,
       borderRadius: borderRadius,
       padding: EdgeInsets.zero,
       child: SizedBox(

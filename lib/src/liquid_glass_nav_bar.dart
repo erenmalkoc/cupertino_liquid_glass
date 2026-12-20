@@ -70,6 +70,10 @@ class CupertinoLiquidGlassNavBar extends StatelessWidget {
   /// liquid-glass treatment. Forwarded to [CupertinoLiquidGlass.effectIntensity].
   final double effectIntensity;
 
+  /// Edge refraction of the bar's glass (0.0–1.0, off by default).
+  /// Forwarded to [CupertinoLiquidGlass.refraction].
+  final double refraction;
+
   /// An optional floating circular glass button rendered to the right of the
   /// main bar, visually detached from it.
   ///
@@ -88,6 +92,7 @@ class CupertinoLiquidGlassNavBar extends StatelessWidget {
     this.useSafeArea = true,
     this.enableGlass = true,
     this.effectIntensity = 1.0,
+    this.refraction = 0.0,
     this.detachedButton,
   });
 
@@ -104,6 +109,7 @@ class CupertinoLiquidGlassNavBar extends StatelessWidget {
       theme: theme,
       enabled: enableGlass,
       effectIntensity: effectIntensity,
+      refraction: refraction,
       borderRadius:
           borderRadius ?? const BorderRadius.all(Radius.circular(22.0)),
       height: _kNavBarContentHeight,
