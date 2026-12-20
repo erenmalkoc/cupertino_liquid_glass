@@ -46,6 +46,9 @@ class _Demo extends StatelessWidget {
           bottom: 0,
           child: CupertinoLiquidGlassBottomBar(
             refraction: 1,
+            // The default theme's heavy blur and tint hide the bend.
+            theme: LiquidGlassThemeData(blurSigma: 1, tintOpacity: 0.12),
+            height: 64,
             items: [
               LiquidGlassBottomBarItem(
                 icon: CupertinoIcons.house,
