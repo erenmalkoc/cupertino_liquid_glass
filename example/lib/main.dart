@@ -322,6 +322,12 @@ class _EffectsPageState extends State<_EffectsPage> {
     return ListView(
       padding: EdgeInsets.only(top: top + 72, bottom: 130, left: 16, right: 16),
       children: [
+        // Edge refraction (Impeller only). Drag the lens sideways.
+        const _SectionLabel('refraction'),
+        const SizedBox(height: 8),
+        const _RefractionDemo(),
+        const SizedBox(height: 20),
+
         // Effect intensity — 0.0 is a clean frosted surface (blur + tint
         // only), 1.0 the full liquid-glass decoration.
         const _SectionLabel('effectIntensity'),
@@ -648,6 +654,103 @@ class _Blob {
   final double x, y, r;
   final Color color;
   const _Blob(this.x, this.y, this.r, this.color);
+}
+
+/// A glass lens over sharp stripes, where the bent edges are easy to see.
+class _RefractionDemo extends StatefulWidget {
+  const _RefractionDemo();
+
+  @override
+  State<_RefractionDemo> createState() => _RefractionDemoState();
+}
+
+class _RefractionDemoState extends State<_RefractionDemo> {
+  static const _colors = [
+    Color(0xFFFF9F0A),
+    Color(0xFFFFD60A),
+    Color(0xFF30D158),
+    Color(0xFF64D2FF),
+    Color(0xFFBF5AF2),
+  ];
+
+  double _refraction = 1.0;
+  double _x = 0.5;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(20),
+          child: SizedBox(
+            height: 200,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                const width = 190.0;
+                final travel = constraints.maxWidth - width;
+                return Stack(
+                  children: [
+                    Column(
+                      children: [
+                        for (final color in _colors)
+                          Expanded(
+                            child: Container(
+                              color: color,
+                              alignment: Alignment.center,
+                              child: const Text(
+                                'LIQUID GLASS  |||||||||',
+                                maxLines: 1,
+                                style: TextStyle(
+                                  fontSize: 22,
+                                  fontWeight: FontWeight.w700,
+                                  color: CupertinoColors.black,
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    Positioned(
+                      left: travel * _x,
+                      top: 40,
+                      child: GestureDetector(
+                        onHorizontalDragUpdate: (d) => setState(
+                          () => _x = (_x + d.delta.dx / travel).clamp(0.0, 1.0),
+                        ),
+                        child: CupertinoLiquidGlass(
+                          refraction: _refraction,
+                          blurSigma: 1,
+                          tintOpacity: 0.12,
+                          width: width,
+                          height: 120,
+                          borderRadius: BorderRadius.circular(60),
+                          child: const SizedBox.expand(),
+                        ),
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+          ),
+        ),
+        Row(
+          children: [
+            Expanded(
+              child: CupertinoSlider(
+                value: _refraction,
+                onChanged: (v) => setState(() => _refraction = v),
+              ),
+            ),
+            Text(
+              'refraction: ${_refraction.toStringAsFixed(2)}',
+              style: const TextStyle(fontSize: 11, fontFamily: 'Menlo'),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
 }
 
 /// Small ALLCAPS section header.
