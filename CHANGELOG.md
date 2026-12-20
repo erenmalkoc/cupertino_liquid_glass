@@ -1,3 +1,9 @@
+## 0.10.0
+
+### Features
+* **`refraction`** on `CupertinoLiquidGlass`, `CupertinoLiquidGlassBottomBar` and `CupertinoLiquidGlassNavBar` (0.0–1.0): the backdrop bends along the edges of the surface like a thick lens. Off by default, so existing surfaces do not change. Needs the Impeller renderer. Web and Skia keep the plain blur. The bend is hard to see through the default blur and tint, so pair it with a low `blurSigma` and `tintOpacity`.
+* It costs an extra pass per surface, about 3–4 ms of raster time each on a mid-range Android phone. Use it on a bar or a hero card or two, not on every list item.
+
 ## 0.9.0
 
 ### Features
