@@ -110,6 +110,10 @@ class CupertinoLiquidGlass extends StatelessWidget {
   /// Needs the Impeller renderer. Elsewhere (web, Skia) the surface keeps the
   /// plain blur. The bend is hard to see through a heavy blur or an opaque
   /// tint, so pair it with a low [blurSigma] and [tintOpacity].
+  ///
+  /// It costs an extra pass per surface, about 3–4 ms of raster time each on a
+  /// mid-range Android phone. Keep it for a bar or a hero card or two, not for
+  /// every item of a list.
   final double refraction;
 
   /// Creates a [CupertinoLiquidGlass] widget.

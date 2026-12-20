@@ -43,7 +43,7 @@ The effect covers backdrop blur, specular highlights, directional edge lighting,
 | **ProMotion optimized** | `RepaintBoundary` isolation ensures the blur compositing layer is re-rasterized independently — no scroll jank at 120 Hz. |
 | **Fully customizable** | Override `blurSigma`, `tintOpacity`, `borderRadius`, `edgeLightColor`, `edgeShadowColor`, `borderWidth`, and `specularGradient` per-widget. |
 | **Effect intensity dial** | One `effectIntensity` knob (0.0–1.0) scales all decorative layers — `0.0` is a clean iOS-style frosted surface (blur + tint only), `1.0` the full liquid-glass treatment. |
-| **Edge refraction** | Opt-in `refraction` (0.0–1.0) bends the backdrop along the edges like a thick lens. Impeller only, other renderers keep the plain blur. |
+| **Edge refraction** | Opt-in `refraction` (0.0–1.0) bends the backdrop along the edges like a thick lens. Impeller only, other renderers keep the plain blur. Costs an extra pass per surface, so use it on a few, not on every list item. |
 | **Theme interpolation** | `LiquidGlassThemeData.lerp()` enables smooth animated transitions between any two theme configurations. |
 | **Native-feel gestures** | The tab bar reacts on touch **down** (like `UITabBar`), fires selection haptics on tab change and per crossed boundary while dragging, and honors Reduce Motion. |
 | **Accessible** | Tab items expose full semantics (button, selected state, "Tab X of N"), labels clamp text scaling like native tab bars, and `LiquidGlassDetachedButton` takes a `semanticLabel`. |
