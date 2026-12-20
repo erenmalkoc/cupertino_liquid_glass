@@ -1,3 +1,5 @@
+// cupertino_ui would raise the minimum Flutter to 3.47.
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 
 import 'cupertino_liquid_glass_widget.dart';

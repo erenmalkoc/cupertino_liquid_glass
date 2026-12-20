@@ -1,5 +1,7 @@
 // Side by side comparison: flutter run -t lib/refraction_demo.dart
 import 'package:cupertino_liquid_glass/cupertino_liquid_glass.dart';
+// cupertino_ui would raise the minimum Flutter to 3.47.
+// ignore: deprecated_member_use
 import 'package:flutter/cupertino.dart';
 
 void main() => runApp(
