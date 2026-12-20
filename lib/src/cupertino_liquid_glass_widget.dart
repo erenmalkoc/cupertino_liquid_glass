@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 
+import 'liquid_glass_refraction.dart';
 import 'liquid_glass_theme.dart';
 
 /// A widget that wraps its [child] in an Apple-style "Liquid Glass" surface
@@ -103,6 +104,14 @@ class CupertinoLiquidGlass extends StatelessWidget {
   /// See [LiquidGlassThemeData.scaleEffects].
   final double effectIntensity;
 
+  /// How strongly the backdrop bends along the edges of the surface
+  /// (0.0–1.0). Defaults to 0.0, which is off.
+  ///
+  /// Needs the Impeller renderer. Elsewhere (web, Skia) the surface keeps the
+  /// plain blur. The bend is hard to see through a heavy blur or an opaque
+  /// tint, so pair it with a low [blurSigma] and [tintOpacity].
+  final double refraction;
+
   /// Creates a [CupertinoLiquidGlass] widget.
   const CupertinoLiquidGlass({
     super.key,
@@ -123,6 +132,7 @@ class CupertinoLiquidGlass extends StatelessWidget {
     this.enabled = true,
     this.disabledColor,
     this.effectIntensity = 1.0,
+    this.refraction = 0.0,
   });
 
   /// Resolves the effective theme by merging explicit overrides on top of
@@ -174,8 +184,10 @@ class CupertinoLiquidGlass extends StatelessWidget {
           height: height,
           child: ClipRRect(
             borderRadius: resolved.borderRadius,
-            child: BackdropFilter.grouped(
+            child: GlassBackdrop(
               filter: _backdropFilter(resolved),
+              refraction: refraction,
+              borderRadius: resolved.borderRadius,
               child: _GlassSurface(
                 theme: resolved,
                 padding: padding,

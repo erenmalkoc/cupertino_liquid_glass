@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'dart:ui';
 
 import 'package:cupertino_liquid_glass/cupertino_liquid_glass.dart';
@@ -1036,6 +1038,19 @@ void main() {
       );
     });
   });
+
+  testWidgets('refraction is off by default and falls back without Impeller', (
+    tester,
+  ) async {
+    expect(const CupertinoLiquidGlass(child: SizedBox()).refraction, 0);
+    await tester.pumpWidget(
+      const CupertinoApp(
+        home: CupertinoLiquidGlass(refraction: 1, child: Text('glass')),
+      ),
+    );
+    expect(find.byType(BackdropFilter), findsOneWidget);
+    expect(find.text('glass'), findsOneWidget);
+  }, skip: ui.ImageFilter.isShaderFilterSupported);
 }
 
 /// A glass surface with the solid (glass disabled) fallback.

@@ -43,6 +43,7 @@ The effect covers backdrop blur, specular highlights, directional edge lighting,
 | **ProMotion optimized** | `RepaintBoundary` isolation ensures the blur compositing layer is re-rasterized independently — no scroll jank at 120 Hz. |
 | **Fully customizable** | Override `blurSigma`, `tintOpacity`, `borderRadius`, `edgeLightColor`, `edgeShadowColor`, `borderWidth`, and `specularGradient` per-widget. |
 | **Effect intensity dial** | One `effectIntensity` knob (0.0–1.0) scales all decorative layers — `0.0` is a clean iOS-style frosted surface (blur + tint only), `1.0` the full liquid-glass treatment. |
+| **Edge refraction** | Opt-in `refraction` (0.0–1.0) bends the backdrop along the edges like a thick lens. Impeller only, other renderers keep the plain blur. |
 | **Theme interpolation** | `LiquidGlassThemeData.lerp()` enables smooth animated transitions between any two theme configurations. |
 | **Native-feel gestures** | The tab bar reacts on touch **down** (like `UITabBar`), fires selection haptics on tab change and per crossed boundary while dragging, and honors Reduce Motion. |
 | **Accessible** | Tab items expose full semantics (button, selected state, "Tab X of N"), labels clamp text scaling like native tab bars, and `LiquidGlassDetachedButton` takes a `semanticLabel`. |
@@ -223,6 +224,7 @@ The core widget. Wraps any child in a frosted-glass surface with backdrop blur.
 | `enabled` | `bool` | true | When false, skips backdrop blur + decorative layers and renders a solid surface |
 | `disabledColor` | `Color?` | systemGrey6 | Solid background used when `enabled` is false |
 | `effectIntensity` | `double` | 1.0 | Scales all decorative layers (0.0 = blur + tint only, 1.0 = full glass) |
+| `refraction` | `double` | 0.0 | Bends the backdrop along the edges (Impeller only). Best with a low blur and tint |
 
 ### `LiquidGlassThemeData`
 
@@ -252,6 +254,7 @@ A floating glass navigation bar with safe-area handling.
 | `height` | `double` | 52.0 | Height of the glass bar, excluding the safe area. Tab content stays centered and the selector pill grows with it. Must be at least 44 |
 | `enableGlass` | `bool` | true | When false, the bar falls back to a solid Cupertino surface |
 | `effectIntensity` | `double` | 1.0 | Scales all decorative glass layers (0.0 = blur + tint only) |
+| `refraction` | `double` | 0.0 | Bends the backdrop along the edges (Impeller only). Best with a low blur and tint |
 | `detachedButton` | `Widget?` | null | Optional detached circular button rendered to the right of the bar |
 
 ### `CupertinoLiquidGlassBottomBar`
@@ -275,6 +278,7 @@ A floating glass tab bar with safe-area handling.
 | `springDescription` | `SpringDescription?` | Apple-like | Custom spring physics for selector animation |
 | `enableHaptics` | `bool` | true | Selection haptic on tab change + a tick per crossed boundary while dragging |
 | `effectIntensity` | `double` | 1.0 | Scales all decorative glass layers (0.0 = blur + tint only) |
+| `refraction` | `double` | 0.0 | Bends the backdrop along the edges (Impeller only). Best with a low blur and tint |
 | `detachedButton` | `Widget?` | null | Optional detached circular button rendered to the right of the bar (rubber banding does not apply to it) |
 
 ### `LiquidGlassBottomBarItem`
