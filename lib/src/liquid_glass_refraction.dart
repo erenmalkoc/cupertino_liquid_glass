@@ -91,7 +91,6 @@ class _GlassBackdropState extends State<GlassBackdrop> {
       filter: widget.filter,
       strength: widget.refraction.clamp(0.0, 1.0),
       borderRadius: widget.borderRadius,
-      devicePixelRatio: View.of(context).devicePixelRatio,
       child: child,
     );
   }
@@ -102,14 +101,12 @@ class _RefractionBackdrop extends SingleChildRenderObjectWidget {
   final ui.ImageFilter filter;
   final double strength;
   final BorderRadius borderRadius;
-  final double devicePixelRatio;
 
   const _RefractionBackdrop({
     required this.program,
     required this.filter,
     required this.strength,
     required this.borderRadius,
-    required this.devicePixelRatio,
     required super.child,
   });
 
@@ -145,7 +142,13 @@ class _RenderRefraction extends RenderProxyBox {
       getTransformTo(null),
       Offset.zero & size,
     );
-    final dpr = _config.devicePixelRatio;
+    // Read from the root on every call: a value captured at build time goes
+    // stale, and Android reports 1.0 until the first window metrics arrive.
+    var root = parent;
+    while (root != null && root is! RenderView) {
+      root = root.parent;
+    }
+    final dpr = (root as RenderView?)?.flutterView.devicePixelRatio ?? 1.0;
     return Rect.fromLTRB(
       logical.left * dpr,
       logical.top * dpr,
@@ -190,7 +193,8 @@ class _RenderRefraction extends RenderProxyBox {
       radius.bottomRight.x * scale,
       radius.bottomLeft.x * scale,
       band,
-      band * _config.strength,
+      // Past about half the band the edge starts mirroring its content.
+      band * 0.45 * _config.strength,
       _config.strength,
       _legacyFlip,
     ];
