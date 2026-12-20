@@ -21,4 +21,8 @@ CLAUDE.md
 
 # Repo-internal development docs and README assets (assets are referenced via
 # raw.githubusercontent.com URLs; shipping the GIF would add ~7 MB for nothing).
-doc/
+# Only the pub.dev screenshot ships.
+doc/*
+!doc/assets/
+doc/assets/*
+!doc/assets/refraction.webp

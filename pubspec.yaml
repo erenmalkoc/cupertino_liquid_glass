@@ -7,6 +7,10 @@ homepage: https://github.com/erenmalkoc/cupertino_liquid_glass
 repository: https://github.com/erenmalkoc/cupertino_liquid_glass
 issue_tracker: https://github.com/erenmalkoc/cupertino_liquid_glass/issues
 
+screenshots:
+  - description: A glass lens with refraction off (left) and on (right)
+    path: doc/assets/refraction.webp
+
 topics:
   - ui
   - cupertino
