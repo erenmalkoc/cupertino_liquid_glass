@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/erenmalkoc/cupertino_liquid_glass/main/doc/assets/demo.webp" width="320" alt="The example app: content scrolling under the glass bars, the spring tab selector and the switch to dark mode" />
+  <img src="https://raw.githubusercontent.com/erenmalkoc/cupertino_liquid_glass/main/doc/assets/demo-refraction.webp" width="320" alt="The example app: content scrolling under the glass bars, a lens bending the content behind it and the switch to dark mode" />
 </p>
 
 <p align="center">
@@ -25,7 +25,7 @@ The effect covers backdrop blur, specular highlights, directional edge lighting,
 <p align="center">
   <img src="https://raw.githubusercontent.com/erenmalkoc/cupertino_liquid_glass/main/doc/assets/gallery-light.webp" width="24%" alt="Gallery tab in light mode" />
   <img src="https://raw.githubusercontent.com/erenmalkoc/cupertino_liquid_glass/main/doc/assets/gallery-dark.webp" width="24%" alt="Gallery tab in dark mode" />
-  <img src="https://raw.githubusercontent.com/erenmalkoc/cupertino_liquid_glass/main/doc/assets/effects-light.webp" width="24%" alt="Effects tab with the effectIntensity and theme lerp sliders" />
+  <img src="https://raw.githubusercontent.com/erenmalkoc/cupertino_liquid_glass/main/doc/assets/effects-refraction-light.webp" width="24%" alt="Effects tab with the refraction lens, effectIntensity and theme lerp sliders" />
   <img src="https://raw.githubusercontent.com/erenmalkoc/cupertino_liquid_glass/main/doc/assets/theme-dark.webp" width="24%" alt="Theme tab with the light, dark and custom presets in dark mode" />
 </p>
 
@@ -56,6 +56,21 @@ The effect covers backdrop blur, specular highlights, directional edge lighting,
 | **Glass toggle** | `enableGlass: false` falls back to a solid Cupertino `systemGrey6` surface — useful as a low-power fallback or pure-flat design opt-out. |
 | **Android safe-area** | Uses `viewPadding` so the bar is not crowded by the gesture handle even when a parent has already consumed `MediaQuery.padding`. |
 
+### Edge refraction
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/erenmalkoc/cupertino_liquid_glass/main/doc/assets/refraction.webp" width="90%" alt="The same glass lens over striped text, with refraction off on the left and on at 1.0 on the right" />
+</p>
+
+```dart
+CupertinoLiquidGlass(
+  refraction: 1,
+  blurSigma: 1, // a heavy blur or tint hides the bend
+  tintOpacity: 0.12,
+  child: child,
+)
+```
+
 ## Getting started
 
 ### Requirements
@@ -69,7 +84,7 @@ The effect covers backdrop blur, specular highlights, directional edge lighting,
 
 ```yaml
 dependencies:
-  cupertino_liquid_glass: ^0.9.0
+  cupertino_liquid_glass: ^0.10.0
 ```
 
 ```bash
