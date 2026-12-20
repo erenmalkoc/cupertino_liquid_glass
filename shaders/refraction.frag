@@ -46,12 +46,19 @@ void main() {
   normal *= sign(p);
 
   float t = clamp(1.0 + dist / max(uBand, 1.0), 0.0, 1.0); // 1 at the outline
-  // Slope of a circular bevel: flat inside, steep at the outline.
-  float bend = dist > 0.5 ? 0.0 : 1.0 - sqrt(max(1.0 - t * t, 0.0));
-  vec2 offset = -normal * bend * uShift;
 
-  vec4 mid = backdrop(frag + offset);
-  float r = backdrop(frag + offset * (1.0 + uDispersion * 0.08)).r;
-  float b = backdrop(frag + offset * (1.0 - uDispersion * 0.08)).b;
-  fragColor = vec4(r, mid.g, b, mid.a);
+  // This pass can cover far more than the surface, so everything outside the
+  // band costs a single read.
+  if (t > 0.0 && dist <= 0.5) {
+    // Quadratic falloff: flat inside, strongest at the outline. A steeper curve
+    // (a true circular bevel) folds the backdrop over itself and turns text to
+    // mud.
+    vec2 offset = -normal * t * t * uShift;
+    vec4 mid = backdrop(frag + offset);
+    float r = backdrop(frag + offset * (1.0 + uDispersion * 0.04)).r;
+    float b = backdrop(frag + offset * (1.0 - uDispersion * 0.04)).b;
+    fragColor = vec4(r, mid.g, b, mid.a);
+  } else {
+    fragColor = backdrop(frag);
+  }
 }
